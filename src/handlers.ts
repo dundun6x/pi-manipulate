@@ -5,7 +5,7 @@ import { getAgentDir, type ExtensionContext } from "@earendil-works/pi-coding-ag
 import { readFileSafe } from "./file";
 import { INSTR_CMD, INSTR_FILE, INSTR_SUBCMDS, type ExtensionState } from "./types"
 
-export function resolveInstructionsFile(cwd: string, customFile?: string): string | null {
+export function resolveInstrFile(cwd: string, customFile?: string): string | null {
   if (customFile != null) {
     const resolved = resolve(cwd, customFile);
     return existsSync(resolved) ? resolved : null;

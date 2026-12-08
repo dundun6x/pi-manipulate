@@ -2,7 +2,7 @@ import { type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { type AutocompleteItem } from "@earendil-works/pi-tui";
 
 import { INSTR_CMD, INSTR_FLAG, INSTR_SUBCMDS, type ExtensionState } from "./types";
-import { handleManipCommand, resolveInstructionsFile } from "./handlers";
+import { handleManipCommand, resolveInstrFile } from "./handlers";
 import { readFileSafe } from "./file";
 import { stripDeveloperMessages } from "./payload";
 
@@ -20,7 +20,7 @@ export default function (pi: ExtensionAPI) {
 
   pi.on("session_start", (_event, ctx) => {
     const customFile = pi.getFlag(INSTR_FLAG) as string | undefined;
-    state.file = resolveInstructionsFile(ctx.cwd, customFile);
+    state.file = resolveInstrFile(ctx.cwd, customFile);
   });
 
   pi.registerCommand(INSTR_CMD, {

@@ -25,8 +25,8 @@ Here, 'instructions' refers to the assembled system prompt, named after its corr
 Custom instructions are checked in the following order of priority:
 
 - `pi --instructions <file>` — Highest priority instructions
-- `./.pi/INSTRUCTIONS.md` — Project-level instructions
-- `~/.pi/agent/INSTRUCTIONS.md` — User-level instructions
+- `./.pi/INSTR.md` — Project-level instructions
+- `~/.pi/agent/INSTR.md` — User-level instructions
 
 In-session commands are available:
 
