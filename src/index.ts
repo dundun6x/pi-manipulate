@@ -4,7 +4,7 @@ import { type AutocompleteItem } from "@earendil-works/pi-tui";
 import { INSTR_CMD, INSTR_FLAG, INSTR_SUBCMDS, type ExtensionState } from "./types";
 import { handleManipCommand, resolveInstrFile } from "./handlers";
 import { readFileSafe } from "./file";
-import { stripDeveloperMessages } from "./payload";
+import { stripSystemMessages } from "./message";
 
 export default function (pi: ExtensionAPI) {
   const state: ExtensionState = {
@@ -38,8 +38,8 @@ export default function (pi: ExtensionAPI) {
     return instructions ? { systemPrompt: instructions } : undefined;
   });
 
-  pi.on("before_provider_request", (event) => {
+  pi.on("context", (event) => {
     if (!isActive()) return;
-    stripDeveloperMessages(event.payload);
+    stripSystemMessages(event.messages);
   });
 }

@@ -7,8 +7,3 @@ export type ExtensionState = {
   file: string | null;
   enabled: boolean;
 };
-
-export type PayloadMessage = {
-  role?: string;
-  [key: string]: unknown;
-};
